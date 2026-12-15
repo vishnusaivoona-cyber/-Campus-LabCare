@@ -66,3 +66,20 @@ Through this project, I gained practical experience with:
 - Workflow automation using n8n.
 - Triggers, nodes, and workflow connections.
 - JSON data handling and expressions.
+
+  ## Workflow Screenshots
+
+### 1. Issue Reporting
+Students submit maintenance issues, which are stored in Google Sheets and sent to the lab assistant through Gmail.
+
+![Issue Reporting](screenshots/issue-reporting.webp)
+
+### 2. Status Tracking
+Lab assistants update issue statuses, and students receive email notifications.
+
+![Status Tracking](screenshots/status-tracking.png)
+
+### 3. Daily Reminders
+A scheduled workflow checks unresolved issues and sends daily reminders to lab assistants.
+
+![Daily Reminders](screenshots/daily-reminders.png)
