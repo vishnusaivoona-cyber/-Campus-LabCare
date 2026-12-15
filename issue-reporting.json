@@ -1,0 +1,343 @@
+{
+  "name": "Campus LabCare – Issue Reporting",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Campus LabCare – Maintenance Report",
+        "formDescription": "Report faulty laboratory equipment or maintenance issues here. Our lab team will review your report.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Student Name",
+              "placeholder": "Enter your full name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Student Registration Number",
+              "placeholder": "Enter your registration number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Student Email ",
+              "fieldType": "email",
+              "placeholder": "Enter your college email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Lab Name",
+              "placeholder": "Enter your laboratory name with room number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Equipment ID",
+              "placeholder": "Enter equipment ID (if available)"
+            },
+            {
+              "fieldLabel": "Issue Category",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Hardware Problem"
+                  },
+                  {
+                    "option": "Software Problem"
+                  },
+                  {
+                    "option": "Network / Connectivity"
+                  },
+                  {
+                    "option": "Electrical / Power"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Issue Description",
+              "fieldType": "textarea",
+              "placeholder": "Describe the problem in detail",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Priority",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Low"
+                  },
+                  {
+                    "option": "Medium"
+                  },
+                  {
+                    "option": "High"
+                  },
+                  {
+                    "option": "Critical"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        0,
+        0
+      ],
+      "id": "cb1648a2-be7c-4662-8494-34cc4c4fcec5",
+      "name": "On form submission"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Campus LabCare Reports",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Student_Name": "={{$json[\"Student Name\"]}}",
+            "Student_Registration_Number": "={{$json[\"Student Registration Number\"]}}",
+            "Lab_Name": "={{ $json[\"Lab Name\"] }}",
+            "Student_Email": "={{ $json[\"Student Email \"] }}",
+            "Equipment_ID": "={{ $json[\"Equipment ID\"] }}",
+            "Issue_Category": "={{ $json[\"Issue Category\"] }}",
+            "Description": "={{ $json[\"Issue Description\"] }}",
+            "Priority": "={{ $json.Priority }}",
+            "Status": "Open",
+            "Submitted_At": "={{ $json.submittedAt }}",
+            "Issue_ID": "={{ $json.Issue_ID }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Student_Name",
+              "displayName": "Student_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Student_Registration_Number",
+              "displayName": "Student_Registration_Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Student_Email",
+              "displayName": "Student_Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Lab_Name",
+              "displayName": "Lab_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Equipment_ID",
+              "displayName": "Equipment_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Issue_Category",
+              "displayName": "Issue_Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Priority",
+              "displayName": "Priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Submitted_At",
+              "displayName": "Submitted_At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Issue_ID",
+              "displayName": "Issue_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        0
+      ],
+      "id": "13a9526e-dec5-43e8-ad52-8854a0a624b0",
+      "name": "Append row in sheet"
+    },
+    {
+      "parameters": {
+        "sendTo": "labassistant@example.com",
+        "subject": "New Lab Maintenance Issue - Campus LabCare",
+        "message": "=\n<div style=\"font-family: Arial, sans-serif; max-width: 620px; margin: auto; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; color: #263238;\">\n\n  <div style=\"background-color: #193b63; padding: 25px; color: white;\">\n    <h2 style=\"margin: 0;\">Campus LabCare</h2>\n    <p style=\"margin: 8px 0 0;\">New Maintenance Issue Reported</p>\n  </div>\n\n  <div style=\"padding: 25px;\">\n\n    <p>Hello Lab Assistant,</p>\n\n    <p>A new laboratory maintenance issue has been submitted. Please review the details below.</p>\n\n    <h3 style=\"color: #193b63; border-bottom: 2px solid #e5e7eb; padding-bottom: 10px;\">\n      Issue Details\n    </h3>\n\n    <table style=\"width: 100%; border-collapse: collapse;\">\n      <tr>\n        <td style=\"padding: 10px; font-weight: bold; border-bottom: 1px solid #eee;\">Issue ID</td>\n        <td style=\"padding: 10px; border-bottom: 1px solid #eee;\">{{ $json[\"Issue_ID\"] }}</td>\n      </tr>\n      <tr>\n        <td style=\"padding: 10px; font-weight: bold; border-bottom: 1px solid #eee;\">Student</td>\n        <td style=\"padding: 10px; border-bottom: 1px solid #eee;\">{{ $json[\"Student_Name\"] }}</td>\n      </tr>\n      <tr>\n        <td style=\"padding: 10px; font-weight: bold; border-bottom: 1px solid #eee;\">Registration No.</td>\n        <td style=\"padding: 10px; border-bottom: 1px solid #eee;\">{{ $json[\"Student_Registration_Number\"] }}</td>\n      </tr>\n      <tr>\n        <td style=\"padding: 10px; font-weight: bold; border-bottom: 1px solid #eee;\">Student Email</td>\n        <td style=\"padding: 10px; border-bottom: 1px solid #eee;\">{{ $json[\"Student_Email\"] }}</td>\n      </tr>\n      <tr>\n        <td style=\"padding: 10px; font-weight: bold; border-bottom: 1px solid #eee;\">Lab</td>\n        <td style=\"padding: 10px; border-bottom: 1px solid #eee;\">{{ $json[\"Lab_Name\"] }}</td>\n      </tr>\n      <tr>\n        <td style=\"padding: 10px; font-weight: bold; border-bottom: 1px solid #eee;\">Equipment ID</td>\n        <td style=\"padding: 10px; border-bottom: 1px solid #eee;\">{{ $json[\"Equipment_ID\"] }}</td>\n      </tr>\n      <tr>\n        <td style=\"padding: 10px; font-weight: bold; border-bottom: 1px solid #eee;\">Category</td>\n        <td style=\"padding: 10px; border-bottom: 1px solid #eee;\">{{ $json[\"Issue_Category\"] }}</td>\n      </tr>\n      <tr>\n        <td style=\"padding: 10px; font-weight: bold; border-bottom: 1px solid #eee;\">Priority</td>\n        <td style=\"padding: 10px; border-bottom: 1px solid #eee;\">{{ $json[\"Priority\"] }}</td>\n      </tr>\n    </table>\n\n    <h3 style=\"color: #193b63;\">Issue Description</h3>\n\n    <div style=\"background-color: #f1f5f9; padding: 15px; border-radius: 8px;\">\n      {{ $json[\"Description\"] }}\n    </div>\n\n    <p style=\"margin-top: 22px;\">\n      <strong>Status:</strong>\n      <span style=\"color: #c17a18;\">{{ $json[\"Status\"] }}</span>\n    </p>\n\n    <p>Please review this report and take the necessary action.</p>\n\n    <p>Regards,<br><strong>Campus LabCare Automation</strong></p>\n\n  </div>\n\n  <div style=\"background-color: #f3f4f6; padding: 15px; text-align: center; color: #64748b; font-size: 12px;\">\n    Campus LabCare | Automated Maintenance Notification\n  </div>\n\n</div>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        672,
+        0
+      ],
+      "id": "2f6e3cc3-4751-4d7d-b2da-ddcf0b68b8c1",
+      "name": "Send a message"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e576e2e1-1db9-495f-bcc4-4b3eeeb1d96e",
+              "name": "Issue_ID",
+              "value": "={{ 'LC-' + $execution.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "afe44a0d-1ab4-4548-b5e8-3bd066d16939",
+      "name": "Edit Fields"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "meta": {},
+  "nodeGroups": [],
+  "tags": []
+}
